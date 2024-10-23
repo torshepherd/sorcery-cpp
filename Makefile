@@ -4,7 +4,12 @@ CXXFLAGS = -g -O0 -Wall -Werror -Wconversion -Wpedantic -Wshadow -Wundef -Wno-er
 LDLIBS = 
 
 PRGM  = demo
-SRCS := $(wildcard *.cpp)
+SRCS := demo.cpp
+OBJS := $(SRCS:.cpp=.o)
+DEPS := $(OBJS:.o=.d)
+
+PRGM  = forget-demo
+SRCS := forget-demo.cpp
 OBJS := $(SRCS:.cpp=.o)
 DEPS := $(OBJS:.o=.d)
 
