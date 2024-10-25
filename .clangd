@@ -1,6 +1,6 @@
 CompileFlags:
   Add:
-    [-std=c++23, -ferror-limit=0, -Wall, -Wextra, -Werror, -Wconversion, -Wshadow, -Wundef, -fcoroutines, -Wpadded, -ftemplate-backtrace-limit=0
+    [-std=c++23, -ferror-limit=0, -Wall, -Wextra, -Werror, -Wconversion, -Wshadow, -Wundef, -fcoroutines, -Wpadded, -ftemplate-backtrace-limit=0,
     # -Wno-error=deprecated-declarations
     ]
   Remove:
