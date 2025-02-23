@@ -27,12 +27,17 @@ template <typename ReturnType> struct co_decorator {
 // Good enough code:
 template <typename T, auto &&F>
 constexpr inline co_decorator<T> static_cache = [](auto &&...args) {
-  static std::map<std::tuple<std::decay_t<decltype(args)>...>, T> cache{};
+  static std::map<std::tuple<std::decay_t<
+  decltype(args)
+  >...
+  >, T> cache{};
   auto key = std::tuple{std::forward<decltype(args)>(args)...};
   if (auto it = cache.find(key); it != cache.end()) {
     co_return it->second;
   }
-  auto result = F(std::forward<decltype(args)>(args)...);
+  auto result = F(
+    std::forward<decltype(args)>(args)...
+    );
   cache.insert({key, result});
   co_return result;
 };

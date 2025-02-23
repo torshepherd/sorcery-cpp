@@ -1,5 +1,5 @@
-#include "sorcery/co-cache.hpp"
-#include "sorcery/cppweekly-cache.hpp"
+#include "sorcery/coro/co-cache.hpp"
+#include "sorcery/coro/cppweekly-cache.hpp"
 #include "sorcery/multiple-returns.hpp"
 
 #include <cassert>

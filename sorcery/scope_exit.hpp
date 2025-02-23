@@ -1,9 +1,11 @@
 #pragma once
 
+#include <concepts>
 #include <type_traits>
 #include <utility>
 
-template <typename EF> class scope_exit {
+template <typename EF>
+class scope_exit {
 private:
   template <typename Fn>
   static inline constexpr bool noexcept_ctor =
@@ -22,6 +24,7 @@ public:
       : exitfun(std::forward<Fn>(fn)) {}
 
   template <typename Fn>
+    requires(!std::same_as<Fn, scope_exit>)
   explicit scope_exit(Fn &&fn) noexcept(noexcept_ctor<Fn>) : exitfun(fn) {}
 
   scope_exit(scope_exit &&other) noexcept(noexcept_move)
@@ -51,4 +54,5 @@ private:
   EF exitfun;
 };
 
-template <class EF> scope_exit(EF) -> scope_exit<EF>;
+template <class EF>
+scope_exit(EF) -> scope_exit<EF>;

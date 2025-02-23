@@ -1,17 +1,20 @@
 #pragma once
 
 #include <cstddef>
+#include <cstdint>
 namespace {
 // https://github.com/TartanLlama/tl/blob/master/include/tl/integer_sequence.hpp
 // CC0 license
-template <class T, T... Ns> struct integer_sequence {
+template <class T, T... Ns>
+struct integer_sequence {
   using type = integer_sequence;
   using value_type = T;
   static constexpr size_t size() { return sizeof...(Ns); }
 };
 
 namespace detail {
-template <class T, class Seq1, class Seq2> struct merge;
+template <class T, class Seq1, class Seq2>
+struct merge;
 
 template <class T, size_t... Idx1, size_t... Idx2>
 struct merge<T, integer_sequence<T, Idx1...>, integer_sequence<T, Idx2...>>
@@ -27,7 +30,8 @@ struct make_integer_sequence
     : detail::merge<T, typename make_integer_sequence<T, N / 2>::type,
                     typename make_integer_sequence<T, N - N / 2>::type> {};
 
-template <class T> struct make_integer_sequence<T, 0> : integer_sequence<T> {};
+template <class T>
+struct make_integer_sequence<T, 0> : integer_sequence<T> {};
 template <class T>
 struct make_integer_sequence<T, 1> : integer_sequence<T, 0> {};
 } // namespace detail
@@ -51,26 +55,31 @@ using make_index_between =
         make_index_sequence<N - From>{}));
 } // namespace
 
-template <auto front, auto... Idxs> constexpr auto pack_front = front;
+template <auto front, auto... Idxs>
+constexpr auto pack_front = front;
 
 template <char c>
 concept is_digit = (c >= '0' && c <= '9');
-template <char c> constexpr auto as_digit = c - '0';
+template <char c>
+constexpr auto as_digit = c - '0';
 
 template <auto p>
   requires(p < 39)
-constexpr __uint128_t ten_to_the = [] {
+constexpr uint64_t ten_to_the = [] {
   if constexpr (p > 0)
     return ten_to_the<p - 1> * 10;
-  return __uint128_t(1);
+  return uint64_t(1);
 }();
 
-template <auto... ours> struct t {
-  template <auto... others> constexpr bool operator==(t<others...>) {
+template <auto... ours>
+struct t {
+  template <auto... others>
+  constexpr bool operator==(t<others...>) {
     return sizeof...(ours) == sizeof...(others) && ((ours == others) && ...);
   }
 };
-template <auto... Ns> constexpr auto v = t<Ns...>{};
+template <auto... Ns>
+constexpr auto v = t<Ns...>{};
 
 namespace literals {
 template <char... cs>
@@ -88,7 +97,7 @@ constexpr auto operator""_v() -> t<[]<size_t... Idxs>(index_sequence<Idxs...>) {
             ...) /
            ten_to_the<decimal_idx>;
   } else
-    return ((static_cast<__uint128_t>(as_digit<cs>) *
+    return ((static_cast<uint64_t>(as_digit<cs>) *
              ten_to_the<sizeof...(cs) - Idxs - 1>)+...);
 }(make_index_sequence<sizeof...(cs)>{})> {
   return {};

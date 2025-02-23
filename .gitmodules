@@ -1,0 +1,3 @@
+[submodule "sorcery/compile-time/static_antics"]
+	path = sorcery/compile-time/static_antics
+	url = git@github.com:torshepherd/static_antics.git

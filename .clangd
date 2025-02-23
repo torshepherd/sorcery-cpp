@@ -1,7 +1,31 @@
 CompileFlags:
-  Add:
-    [-std=c++23, -ferror-limit=0, -Wall, -Wextra, -Werror, -Wconversion, -Wshadow, -Wundef, -fcoroutines, -Wpadded, -ftemplate-backtrace-limit=0,
-    # -Wno-error=deprecated-declarations
+  Add: [
+      -std=c++2c,
+      -ferror-limit=0,
+      -Wall,
+      -Wextra,
+      -Werror,
+      -Wconversion,
+      -Wshadow,
+      -Wundef,
+      -fcoroutines,
+      -Wpadded,
+      -fconstexpr-steps=100000000,
+      -fconstexpr-depth=4096,
+      -fconstexpr-backtrace-limit=0,
+      -ftemplate-backtrace-limit=0,
+      -fexperimental-library,
+      -fexperimental-new-constant-interpreter,
+      -Wno-padded,
+      -Wno-c23-extensions,
+      # -Wno-error=deprecated-declarations
+      -DJMP_TABLE,
     ]
-  Remove:
-    [-fno-lifetime-dse]
+  Remove: [-fno-lifetime-dse]
+Diagnostics:
+  ClangTidy:
+    Remove:
+      [
+        "cppcoreguidelines-pro-bounds-pointer-arithmetic",
+        "bugprone-switch-missing-default-case",
+      ]
