@@ -7,18 +7,15 @@
 namespace sorcery {
 
 // Stubs
-template <auto result>
-struct MergeSortedTs {
+template <auto result> struct MergeSortedTs {
   constexpr MergeSortedTs(auto...) {}
   constexpr auto operator*() -> decltype(result) { return {}; }
 };
-template <auto result>
-struct ExtractAndSort {
+template <auto result> struct ExtractAndSort {
   constexpr ExtractAndSort(auto...) {}
   constexpr auto operator*() -> decltype(result) { return {}; }
 };
-template <auto result>
-struct MergeSort {
+template <auto result> struct MergeSort {
   constexpr MergeSort(auto...) {}
   constexpr auto operator*() -> decltype(result) { return {}; }
 };
@@ -52,8 +49,7 @@ ExtractAndSort(index_sequence<i, jklmnop...>, t<Ns>...)
     -> ExtractAndSort<*MergeSort(v<Ns...[i]>, v<Ns...[jklmnop]>...)>;
 
 // Sort empty/single value
-template <auto N>
-MergeSort(t<N>) -> MergeSort<v<N>>;
+template <auto N> MergeSort(t<N>) -> MergeSort<v<N>>;
 
 template <auto... Ns>
 MergeSort(t<Ns>...) -> MergeSort<*MergeSortedTs(

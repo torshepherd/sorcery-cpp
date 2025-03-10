@@ -9,17 +9,23 @@ CompileFlags:
       -Wshadow,
       -Wundef,
       -fcoroutines,
-      -Wpadded,
+      # -Wpadded,
       -fconstexpr-steps=100000000,
       -fconstexpr-depth=4096,
       -fconstexpr-backtrace-limit=0,
       -ftemplate-backtrace-limit=0,
       -fexperimental-library,
-      -fexperimental-new-constant-interpreter,
-      -Wno-padded,
+      -Wno-unused-const-variable,
+      # NOTE: crashes on constexpr_span.hpp
+      # -fexperimental-new-constant-interpreter,
+      # -Wno-padded,
       -Wno-c23-extensions,
       # -Wno-error=deprecated-declarations
       -DJMP_TABLE,
+      -DSLIDE_NUMBER=1,
+      -DLINES=59,
+      -DCOLUMNS=230,
+      -DFILENAME="/home/tor/sorcery-cpp/talks/static_assert_false/examples/44_cat.cpp",
     ]
   Remove: [-fno-lifetime-dse]
 Diagnostics:

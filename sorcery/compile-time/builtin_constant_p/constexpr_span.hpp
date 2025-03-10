@@ -28,8 +28,7 @@ static_assert(!__builtin_constant_p(dummy[-1]));
 
 consteval auto is_sorted(auto *begin) -> bool {
   for (auto *left = begin++; __builtin_constant_p(*begin); ++begin, ++left)
-    if (__builtin_constant_p(dummy[*left - *begin]))
-      return false;
+    if (__builtin_constant_p(dummy[*left - *begin])) return false;
 
   return true;
 }
@@ -46,8 +45,7 @@ struct end_t {
   constexpr auto operator==(auto p) const { return !__builtin_constant_p(*p); }
 };
 
-template <typename T>
-class one_ptr_span {
+template <typename T> class one_ptr_span {
 public:
   consteval one_ptr_span(const T *ptr) : data_(ptr) {};
 
@@ -64,15 +62,3 @@ constexpr one_ptr_span s(&sorted_nums[0]);
 
 static_assert(std::ranges::contains(s, 2));
 static_assert(!std::ranges::contains(s, 9));
-
-// Turns out [[assume]] is a clean way to inject UB:
-
-static_assert(__builtin_constant_p([](bool cond) {
-  [[assume(cond)]];
-  return 42;
-}(true)));
-
-static_assert(!__builtin_constant_p([](bool cond) {
-  [[assume(cond)]];
-  return 42;
-}(false)));

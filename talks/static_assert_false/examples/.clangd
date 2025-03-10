@@ -1,0 +1,2 @@
+CompileFlags:
+  Add: [-Wno-unused, -Wno-everything, -Wno-unused-const-variable]
