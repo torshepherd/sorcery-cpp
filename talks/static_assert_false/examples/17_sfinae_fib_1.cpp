@@ -1,3 +1,4 @@
+
 template <auto value, int (*)[2 - value] = nullptr>
 //                    ^~~~~~~~~~~~~~~~~~
 // "pointer to int array of size 2 - value"

@@ -1,3 +1,4 @@
+
 // Base case, when one letter is left
 template <char first>
 constexpr int count_rs() {

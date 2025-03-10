@@ -1,3 +1,4 @@
+
 template <auto value>
   requires(value <= 1)
 constexpr auto fibonacci() {

@@ -7,17 +7,26 @@
 namespace sorcery {
 
 // Stubs
-template <auto result> struct MergeSortedTs {
+template <auto result>
+struct MergeSortedTs {
   constexpr MergeSortedTs(auto...) {}
-  constexpr auto operator*() -> decltype(result) { return {}; }
+  constexpr auto operator*() -> decltype(result) {
+    return {};
+  }
 };
-template <auto result> struct ExtractAndSort {
+template <auto result>
+struct ExtractAndSort {
   constexpr ExtractAndSort(auto...) {}
-  constexpr auto operator*() -> decltype(result) { return {}; }
+  constexpr auto operator*() -> decltype(result) {
+    return {};
+  }
 };
-template <auto result> struct MergeSort {
+template <auto result>
+struct MergeSort {
   constexpr MergeSort(auto...) {}
-  constexpr auto operator*() -> decltype(result) { return {}; }
+  constexpr auto operator*() -> decltype(result) {
+    return {};
+  }
 };
 
 // left/right pack only
@@ -49,7 +58,8 @@ ExtractAndSort(index_sequence<i, jklmnop...>, t<Ns>...)
     -> ExtractAndSort<*MergeSort(v<Ns...[i]>, v<Ns...[jklmnop]>...)>;
 
 // Sort empty/single value
-template <auto N> MergeSort(t<N>) -> MergeSort<v<N>>;
+template <auto N>
+MergeSort(t<N>) -> MergeSort<v<N>>;
 
 template <auto... Ns>
 MergeSort(t<Ns>...) -> MergeSort<*MergeSortedTs(
@@ -58,8 +68,11 @@ MergeSort(t<Ns>...) -> MergeSort<*MergeSortedTs(
                     v<Ns>...),
     v<>)>;
 
-auto sorted = *MergeSort(2_v, 9_v, 8_v, 5_v, 3.3_v, 33_v, 4_v, 0_v, 10_v);
-auto sorted2 = *MergeSort(0_v, 2_v, 3.3_v, 4_v, 5_v, 8_v, 9_v, 10_v, 33_v);
-auto sorted3 = *MergeSort(v<2>, v<4>);
+auto sorted //
+    = *MergeSort(2_v, 9_v, 5_v, 33_v, 4_v, 0_v, 10_v);
+auto sorted2 //
+    = *MergeSort(0_v, 2_v, 4_v, 5_v, 9_v, 10_v, 33_v);
+auto sorted3 //
+    = *MergeSort(v<2>, v<4>);
 
 } // namespace sorcery

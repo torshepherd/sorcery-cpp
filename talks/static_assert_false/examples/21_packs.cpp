@@ -1,4 +1,5 @@
-template <char... first>
+
+template <char... letters>
 constexpr int count_rs() {
   // ?
 }
