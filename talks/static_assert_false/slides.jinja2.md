@@ -81,23 +81,6 @@ Mental model of C++
 | int main() { /* ... */ } |   ->   Compiler   ->   | ELF Binary |
 +--------------------------+                        +------------+
 
-
----
-<!-- center_horizontal -->
-<!-- center_vertical -->
-
-Why do we like C++?
-
-
-
----
-<!-- center_horizontal -->
-<!-- center_vertical -->
-
-Why do we like C++?
-
-Optimizing compilers.
-
 ---
 <!-- center_horizontal -->
 <!-- center_vertical -->
@@ -133,6 +116,8 @@ Parsing C++
 ---
 <!-- center_horizontal -->
 <!-- center_vertical -->
+
+{{ ascii_art("constexpr", font="slant") }}
 
 Let's get into some code!
 
