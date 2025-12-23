@@ -45,7 +45,8 @@ struct end_t {
   constexpr auto operator==(auto p) const { return !__builtin_constant_p(*p); }
 };
 
-template <typename T> class one_ptr_span {
+template <typename T>
+class one_ptr_span {
 public:
   consteval one_ptr_span(const T *ptr) : data_(ptr) {};
 

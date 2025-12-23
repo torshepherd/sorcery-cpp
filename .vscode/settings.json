@@ -2,5 +2,6 @@
     "editor.formatOnSave": true,
     "files.associations": {
         ".clangd": "yaml"
-    }
+    },
+    // "window.zoomLevel": 5 // for talks
 }

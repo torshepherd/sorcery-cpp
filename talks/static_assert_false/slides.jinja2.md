@@ -21,6 +21,8 @@ What this talk is about
 
 
 
+
+
 ---
 <!-- center_horizontal -->
 <!-- center_vertical -->
@@ -30,6 +32,20 @@ What this talk is about
 * C++, entirely at compile-time
 * Regular programming          
   (not metaprogramming)        
+
+
+
+---
+<!-- center_horizontal -->
+<!-- center_vertical -->
+
+What this talk is about
+
+* C++, entirely at compile-time
+* Regular programming          
+  (not metaprogramming)        
+* Finding mini-langs hidden    
+  inside C++                   
 
 ---
 <!-- center_horizontal -->

@@ -1,0 +1,1 @@
+// Basic multilayer perceptron inference of the MNIST dataset. Training code:

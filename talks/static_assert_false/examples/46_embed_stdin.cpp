@@ -10,9 +10,9 @@
 #embed "/dev/stdin" limit(1)
 
 #error What
-
+constexpr char input[] = {
 #embed "/dev/stdin" limit(1)
-
+};
 #error My name is
 
 #embed "/dev/stdin" limit(1)

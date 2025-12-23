@@ -34,4 +34,5 @@ Diagnostics:
       [
         "cppcoreguidelines-pro-bounds-pointer-arithmetic",
         "bugprone-switch-missing-default-case",
+        "cppcoreguidelines-pro-type-union-access",
       ]

@@ -2,8 +2,9 @@
 CommentPragmas: "^[^ ]"
 IndentPPDirectives: AfterHash
 AllowShortCaseLabelsOnASingleLine: true
-# AllowShortIfStatementsOnASingleLine: WithoutElse
+AllowShortIfStatementsOnASingleLine: WithoutElse
 IndentCaseLabels: true
 
 BreakTemplateDeclarations: Yes
-AllowShortFunctionsOnASingleLine: Empty
+AllowShortFunctionsOnASingleLine: All
+RequiresClausePosition: SingleLine

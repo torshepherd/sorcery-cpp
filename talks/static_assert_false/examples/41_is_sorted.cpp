@@ -1,5 +1,5 @@
 
-constexpr int nonnegative[__INT_MAX__] = {};
+inline constexpr int nonnegative[__INT_MAX__] = {};
 
 consteval auto is_sorted(auto *begin) -> bool {
   for (auto *left = begin++; __builtin_constant_p(*begin); ++begin, ++left)
