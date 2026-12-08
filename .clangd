@@ -14,10 +14,14 @@ CompileFlags:
       -fconstexpr-depth=4096,
       -fconstexpr-backtrace-limit=0,
       -ftemplate-backtrace-limit=0,
+      -fbracket-depth=100000000,
+      -ftemplate-depth=32768,
       -fexperimental-library,
       -Wno-unused-const-variable,
       # NOTE: crashes on constexpr_span.hpp
-      # -fexperimental-new-constant-interpreter,
+      # NOTE NOTE: necessary for AoC 2026 day 3 lol
+      -fexperimental-new-constant-interpreter,
+      -fexperimental-max-bitint-width=1073741824,
       # -Wno-padded,
       -Wno-c23-extensions,
       # -Wno-error=deprecated-declarations
